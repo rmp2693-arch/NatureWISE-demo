@@ -5,7 +5,7 @@ import {join} from "node:path";
 const allow=new Set([
   ".gitattributes",".gitignore",".github/workflows/pages.yml","README.md","index.html",
   "package.json","package-lock.json","tsconfig.json","vite.config.js","playwright.config.ts",
-  "scripts/check-public.mjs","scripts/export-fixtures.py","src/fixtures.json","src/provenance.json",
+  "scripts/check-public.mjs","scripts/prepare-pages.mjs","scripts/export-fixtures.py","src/fixtures.json","src/provenance.json",
   "src/main.ts","src/math.ts","src/satellite.ts","src/style.css","tests/data.test.mjs","tests/demo.spec.ts",
 ]);
 function files(path,skip=[]){
@@ -24,8 +24,11 @@ for(const path of source){
   assert(!secret.test(readFileSync(path,"utf8")), "Potential secret in "+path);
 }
 const built=files("dist");
-assert(built.every(path=>/^dist\/(?:index\.html|assets\/[\w.-]+\.(?:css|js))$/.test(path)),built);
+assert(built.every(path=>/^dist\/(?:(?:atlas\/)?index\.html|assets\/[\w.-]+\.(?:css|js))$/.test(path)),built);
 const html=readFileSync("dist/index.html","utf8");
+if (built.includes("dist/atlas/index.html")) {
+  assert.equal(readFileSync("dist/atlas/index.html","utf8"),html,"Canonical entry must serve the same reviewed application.");
+}
 const assets=[...html.matchAll(/(?:src|href)="([^"]+)"/g)].map(match=>match[1]);
 assert(assets.length>=2);
 const base = process.env.DEMO_LEGACY_PAGES === "1" ? "/NatureWISE-demo/" : "/";

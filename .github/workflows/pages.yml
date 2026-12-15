@@ -27,7 +27,7 @@ jobs:
       - name: Validate the GitHub Pages build
         env:
           DEMO_LEGACY_PAGES: '1'
-        run: npm run build && npm run check:public && npm run test:browser
+        run: npm run build && node scripts/prepare-pages.mjs && npm run check:public && npm run test:browser
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
