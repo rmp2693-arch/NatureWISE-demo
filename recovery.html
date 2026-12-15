@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NatureWise Research | Scientific Atlas</title>
+  <meta http-equiv="refresh" content="3;url=https://rmp2693-arch.github.io/NatureWISE-demo/atlas/">
+  <meta name="referrer" content="no-referrer">
+  <link rel="canonical" href="https://rmp2693-arch.github.io/NatureWISE-demo/atlas/">
+  <style>
+    :root { color-scheme: light; font: 16px/1.65 system-ui, sans-serif; color: #173d36; background: #f6f3eb; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+    main { max-width: 640px; padding: clamp(24px, 6vw, 48px); border: 1px solid #d5dccb; border-top: 5px solid #426d51; border-radius: 10px; background: #fffdf7; }
+    .identity { font-size: 13px; letter-spacing: .12em; font-weight: 700; }
+    h1 { font: 400 clamp(30px, 6vw, 44px)/1.15 Georgia, serif; margin: 16px 0; }
+    a { color: #fff; background: #216350; display: inline-block; padding: 12px 18px; border-radius: 5px; text-decoration: none; }
+    a:hover { background: #174b3c; }
+    a:focus-visible { outline: 3px solid #a36944; outline-offset: 4px; }
+    small { display: block; color: #52665a; margin-top: 24px; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="identity">NATUREWISE RESEARCH</div>
+    <h1>Scientific Atlas</h1>
+    <p>You are being redirected to the official interactive demonstration of NatureWise Research.</p>
+    <p><a id="demonstration" href="https://rmp2693-arch.github.io/NatureWISE-demo/atlas/">Open the interactive Scientific Atlas</a></p>
+    <p>If the demonstration does not open automatically, follow the link above.</p>
+    <small>Independent scientific platform initiated and developed by Raquel Martínez-Peña.</small>
+  </main>
+  <script>
+    const destination = new URL("https://rmp2693-arch.github.io/NatureWISE-demo/atlas/");
+    destination.hash = window.location.hash;
+    window.location.replace(destination.href);
+  </script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 import { defineConfig } from "@playwright/test";
 
-const path = process.env.DEMO_LEGACY_PAGES === "1" ? "/NatureWISE-demo/" : "/";
+const path = process.env.DEMO_LEGACY_PAGES === "1" ? "/NatureWISE-demo/atlas/" : "/";
 const localURL = "http://127.0.0.1:4173" + path;
 const deployedURL = process.env.DEMO_TEST_URL;
 const baseURL = deployedURL ? new URL("./", deployedURL.replace(/\/?$/, "/")).href : localURL;

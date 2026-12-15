@@ -43,3 +43,16 @@ After the first successful Cloudflare deployment, copy its public HTTPS URL from
 The provenance manifest lists source-member SHA-256 hashes and derivations. The packaged S01 core contributes 1,920 observations across 24 experimental plots with seven missing values. UAV NDVI and mixed-temperature means were checked against the supplied reference table. NDRE was calculated from the packaged raster pixels. The Sentinel-2 example is separately generated and illustrative. A prepared synthetic unit-box mesh provides a rotation example. These datasets support software demonstration and descriptive inspection.
 
 `scripts/export-fixtures.py` is the offline reproduction recipe. It takes the path to the original synthetic examples directory and needs NumPy and Rasterio. Browser builds use the reviewed JSON output and need only the dependencies in the npm lockfile.
+
+## Stable public entry points
+
+The Scientific Atlas is served at
+https://rmp2693-arch.github.io/NatureWISE-demo/atlas/.
+The project root redirects there and preserves workspace hash links.
+The user-site repository `rmp2693-arch.github.io` also redirects the two public
+spellings `/NatureWISE-demo/` and `/NatureWISEdemo/` to that canonical entry.
+
+GitHub's project site takes precedence at `/NatureWISE-demo/`. Keep its
+`recovery.html` in sync with both user-site pages when changing the destination.
+The GitHub workflow prepares the canonical entry after the Vite build and tests it
+before deployment. The root-domain build used for Cloudflare is retained.

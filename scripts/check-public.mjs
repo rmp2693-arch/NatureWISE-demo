@@ -3,7 +3,7 @@ import {readdirSync,readFileSync,statSync} from "node:fs";
 import {join} from "node:path";
 
 const allow=new Set([
-  ".gitattributes",".gitignore",".github/workflows/pages.yml","README.md","index.html",
+  ".gitattributes",".gitignore",".github/workflows/pages.yml","README.md","index.html","recovery.html",
   "package.json","package-lock.json","tsconfig.json","vite.config.js","playwright.config.ts",
   "scripts/check-public.mjs","scripts/prepare-pages.mjs","scripts/export-fixtures.py","src/fixtures.json","src/provenance.json",
   "src/main.ts","src/math.ts","src/satellite.ts","src/style.css","tests/data.test.mjs","tests/demo.spec.ts",
@@ -25,9 +25,11 @@ for(const path of source){
 }
 const built=files("dist");
 assert(built.every(path=>/^dist\/(?:(?:atlas\/)?index\.html|assets\/[\w.-]+\.(?:css|js))$/.test(path)),built);
-const html=readFileSync("dist/index.html","utf8");
-if (built.includes("dist/atlas/index.html")) {
-  assert.equal(readFileSync("dist/atlas/index.html","utf8"),html,"Canonical entry must serve the same reviewed application.");
+const hasCanonical=built.includes("dist/atlas/index.html");
+const html=readFileSync(hasCanonical?"dist/atlas/index.html":"dist/index.html","utf8");
+if (hasCanonical) {
+  assert.equal(readFileSync("dist/index.html","utf8"),readFileSync("recovery.html","utf8"),"Use the reviewed public redirect.");
+  assert(!html.includes('http-equiv="refresh"'),"Canonical entry must load the application directly.");
 }
 const assets=[...html.matchAll(/(?:src|href)="([^"]+)"/g)].map(match=>match[1]);
 assert(assets.length>=2);
